@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mustafo — Твой проводник в веб-разработку</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* CSS-переменные для глобальной темы */
+        :root {
+            /* Основные цвета */
+            --bg-color: #121212; /* Темно-черный фон */
+            --text-color: #f0f0f0; /* Светлый текст */
+            
+            /* Цвета акцентов и карточек */
+            --card-bg: rgba(29, 29, 31, 0.7); /* Темный полупрозрачный фон для карточек */
+            --card-border: rgba(45, 45, 50, 0.5); /* Темная граница */
+            --primary-btn-bg: linear-gradient(45deg, #8A2BE2, #4B0082); /* Фиолетовый градиент для кнопок */
+            --secondary-btn-bg: rgba(45, 45, 50, 0.5); /* Темно-серый полупрозрачный фон для вторичных кнопок */
+            --secondary-btn-border: #8A2BE2; /* Фиолетовая граница */
+            --payment-card-bg: linear-gradient(135deg, #8A2BE2, #4B0082); /* Фиолетовый градиент для карточки оплаты */
+            --logo-color: #f0f0f0; /* Цвет логотипа */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            transition: background-color 0.8s, color 0.8s;
+        }
+
+        /* Анимация секций при скролле */
+        .section {
+            padding: 5rem 1rem;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1.2s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section h2 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            background-image: linear-gradient(45deg, #a4c9e4, #e6edf3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .animated-heading span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        /* Общие стили для кнопок */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: var(--primary-btn-bg);
+            color: #fff;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 8px 25px rgba(138, 43, 226, 0.5); /* Фиолетовая тень */
+        }
+
+        .btn-secondary {
+            background: var(--secondary-btn-bg);
+            color: var(--text-color);
+            border: 2px solid var(--secondary-btn-border);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-secondary:hover {
+            transform: scale(1.05) translateY(-2px);
+            background: rgba(45, 45, 50, 0.8);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Стили для карточек курсов */
+        .card {
+            background: var(--card-bg);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+        
+        /* Стили для карточки оплаты */
+        .payment-card {
+            background: var(--payment-card-bg);
+            color: #f0f0f0;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .payment-card:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+        }
+        
+        .payment-card h3 {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .payment-card ul li {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        .payment-card ul li span {
+            margin-right: 0.5rem;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text {
+                margin-top: 2rem;
+            }
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Навигационное меню -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-gray-900 bg-opacity-70 backdrop-filter backdrop-blur-lg shadow-xl">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <a href="#" class="text-2xl font-extrabold text-white hover:text-purple-400 transition-colors">
+                    TaFo TajiK
+                </a>
+            </div>
+            <div class="flex-1 text-center hidden md:block">
+                <ul class="flex justify-center space-x-8">
+                    <li><a href="#about" class="text-gray-300 hover:text-white transition-colors">О нас</a></li>
+                    <li><a href="#payment" class="text-gray-300 hover:text-white transition-colors">Цена</a></li>
+                    <li><a href="#reviews" class="text-gray-300 hover:text-white transition-colors">Отзывы</a></li>
+                    <li><a href="https://t.me/Mustafoshoh2008" class="text-gray-300 hover:text-white transition-colors">Контакт</a></li>
+                </ul>
+            </div>
+            <a href="#courses" class="btn btn-primary hidden md:block text-sm px-4 py-2">Начать учиться</a>
+            <button class="text-white md:hidden focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Главный блок / Hero -->
+    <header class="h-screen flex items-center justify-center section relative overflow-hidden bg-cover bg-center"
+            style="background-image: url('https://static.tildacdn.com/tild3536-3335-4037-a334-643035613863/services-software-pr.jpg');">
+        <div class="absolute inset-0 bg-black opacity-60"></div>
+        <div class="z-10 text-center">
+            <h1 class="text-white text-5xl md:text-7xl font-extrabold mb-4 animated-heading">
+                <span>П</span><span>р</span><span>и</span><span>в</span><span>е</span><span>т</span><span>!</span> <span>Я</span> <span>M</span><span>u</span><span>s</span><span>t</span><span>a</span><span>f</span><span>o</span> <span>—</span> <span>т</span><span>в</span><span>о</span><span>й</span> <span>п</span><span>а</span><span>р</span><span>т</span><span>н</span><span>ё</span><span>р</span> <span>в</span> <span>и</span><span>з</span><span>у</span><span>ч</span><span>е</span><span>н</span><span>и</span><span>и</span> <span>в</span><span>е</span><span>б</span><span>-</span><span>р</span><span>а</span><span>з</span><span>р</span><span>а</span><span>б</span><span>о</span><span>т</span><span>к</span><span>и</span> <span>😉</span>
+            </h1>
+            <p class="text-white text-lg md:text-2xl mb-8 opacity-0 animate-fade-in-up transition-all duration-1000 ease-out" style="transition-delay: 1.5s;">
+                Научись создавать сайты и зарабатывать уже с первых шагов!
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 opacity-0 animate-fade-in-up transition-all duration-1000 ease-out" style="transition-delay: 2s;">
+                <a href="#courses" class="btn btn-primary">Посмотреть курсы 🔥</a>
+                <a href="#about" class="btn btn-secondary">Узнать больше</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Блок 2: Курсы -->
+    <section id="courses" class="section">
+        <h2>Сделай первый шаг!</h2>
+        <div class="container mx-auto max-w-5xl">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center course-grid">
+
+                <!-- HTML -->
+                <div class="card flex flex-col items-center">
+                    <img class="w-full h-auto rounded-lg mb-4" src="https://placehold.co/400x300/e34f26/FFFFFF.png?text=HTML" alt="HTML Icon">
+                    <h3 class="text-2xl font-bold mb-2">HTML</h3>
+                    <p class="mb-2">20$</p>
+                    <p class="text-sm text-gray-400 mb-4">от 15 дней до 1 месяца</p>
+                    <a href="https://t.me/Mustafoshoh2008" class="btn btn-primary">Записаться</a>
+                </div>
+
+                <!-- CSS -->
+                <div class="card flex flex-col items-center">
+                    <img class="w-full h-auto rounded-lg mb-4" src="https://placehold.co/400x300/1572B6/FFFFFF.png?text=CSS" alt="CSS Icon">
+                    <h3 class="text-2xl font-bold mb-2">CSS</h3>
+                    <p class="mb-2">15$</p>
+                    <p class="text-sm text-gray-400 mb-4">от 10 дней до 1 месяца</p>
+                    <a href="https://t.me/Mustafoshoh2008" class="btn btn-primary">Записаться</a>
+                </div>
+
+                <!-- JS -->
+                <div class="card flex flex-col items-center">
+                    <img class="w-full h-auto rounded-lg mb-4" src="https://placehold.co/400x300/F7DF1E/000000.png?text=JavaScript" alt="JavaScript Icon">
+                    <h3 class="text-2xl font-bold mb-2">JavaScript</h3>
+                    <p class="mb-2">23$</p>
+                    <p class="text-sm text-gray-400 mb-4">от 20 дней до 2 месяцев</p>
+                    <a href="https://t.me/Mustafoshoh2008" class="btn btn-primary">Записаться</a>
+                </div>
+                
+                <!-- Месячная подписка -->
+                <div class="card flex flex-col items-center">
+                    <img class="w-full h-auto rounded-lg mb-4" src="https://placehold.co/400x300/5E4C86/FFFFFF.png?text=Подписка" alt="Subscription Icon">
+                    <h3 class="text-2xl font-bold mb-2">Подписка</h3>
+                    <p class="mb-2">16$</p>
+                    <p class="text-sm text-gray-400 mb-4">Ежемесячно</p>
+                    <a href="https://t.me/Mustafoshoh2008" class="btn btn-primary">Записаться</a>
+                </div>
+
+            </div>
+            <p class="text-center text-lg mt-8 text-gray-400">
+                <span class="font-bold text-white">Первая неделя обучения бесплатно</span> — попробуй, чтобы убедиться!
+            </p>
+        </div>
+    </section>
+
+    <!-- Блок 3: Как это работает -->
+    <section id="about" class="section bg-gray-800 bg-opacity-50">
+        <h2>Путь к твоей мечте</h2>
+        <div class="container mx-auto max-w-4xl">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+
+                <!-- Шаг 1: Учим основы -->
+                <div class="flex flex-col items-center">
+                    <img class="w-20 h-20" src="https://placehold.co/80x80/28a745/FFFFFF?text=1" alt="Step 1 Icon">
+                    <p class="text-xl font-semibold mt-4">Учим основы</p>
+                    <p class="text-gray-400 mt-2">HTML, CSS, JS, Python — все, что нужно для старта.</p>
+                </div>
+
+                <!-- Шаг 2: Создаём проекты -->
+                <div class="flex flex-col items-center">
+                    <img class="w-20 h-20" src="https://placehold.co/80x80/007bff/FFFFFF?text=2" alt="Step 2 Icon">
+                    <p class="text-xl font-semibold mt-4">Создаём реальные проекты</p>
+                    <p class="text-gray-400 mt-2">Ты будешь работать над реальными задачами, которые пригодятся в портфолио.</p>
+                </div>
+
+                <!-- Шаг 3: Зарабатываем -->
+                <div class="flex flex-col items-center">
+                    <img class="w-20 h-20" src="https://placehold.co/80x80/dc3545/FFFFFF?text=3" alt="Step 3 Icon">
+                    <p class="text-xl font-semibold mt-4">Зарабатываем вместе</p>
+                    <p class="text-gray-400 mt-2">Мы поможем найти первых клиентов и научим монетизировать свои навыки.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок 4: Отзывы -->
+    <section id="reviews" class="section">
+        <h2>Что говорят наши ученики</h2>
+        <div class="container mx-auto max-w-5xl">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Отзыв 1 -->
+                <div class="card p-6">
+                    <div class="flex items-center mb-4">
+                        <img class="w-12 h-12 rounded-full mr-4" src="https://placehold.co/150x150/d1d1d1/FFFFFF?text=Юзер" alt="User 1">
+                        <div>
+                            <p class="font-semibold text-lg">Алексей</p>
+                            <p class="text-sm text-gray-400">Студент курса JS</p>
+                        </div>
+                    </div>
+                    <p>"Это самый лучший курс по веб-разработке, который я проходил. Все объясняется понятно, с большим количеством практики. Я уже сделал свой первый сайт!"</p>
+                </div>
+                
+                <!-- Отзыв 2 -->
+                <div class="card p-6">
+                    <div class="flex items-center mb-4">
+                        <img class="w-12 h-12 rounded-full mr-4" src="https://placehold.co/150x150/d1d1d1/FFFFFF?text=Юзер" alt="User 2">
+                        <div>
+                            <p class="font-semibold text-lg">Мария</p>
+                            <p class="text-sm text-gray-400">Студент курса HTML/CSS</p>
+                        </div>
+                    </div>
+                    <p>"Очень понравилось! Материал структурирован, поддержка на высшем уровне. Спасибо Mustafo за этот крутой опыт!"</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Новый блок "Оплата" -->
+    <section id="payment" class="section">
+        <div class="container mx-auto max-w-sm flex justify-center">
+            <div class="payment-card w-full text-center">
+                <h3>💳 Принимаем оплату через:</h3>
+                <ul class="list-none p-0 mt-4">
+                    <li><span class="text-2xl">🇹🇯</span> Dushanbe City</li>
+                    <li><span class="text-2xl">📱</span> Alif Mobi</li>
+                    <li><span class="text-2xl">💳</span> Visa / Mastercard</li>
+                    <li><span class="text-2xl">💰</span> Криптовалюты</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="bg-gray-900 bg-opacity-70 text-center py-10 section">
+        <div class="container mx-auto">
+            <p class="text-2xl font-bold mb-4">Начни своё обучение прямо сейчас и преврати свои знания в реальные проекты. Создавай сайты, учись программированию и зарабатывай с первых шагов!</p>
+            <div class="flex justify-center items-center gap-6 mb-6">
+                <a href="https://t.me/Mustafoshoh2008" class="text-gray-400 hover:text-white transition-colors duration-300">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M15 12L18 15L21 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 9V18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 6V18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 12H15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+            <a href="https://t.me/Mustafoshoh2008" class="btn btn-primary">Записаться сейчас</a>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.section');
+            const animatedHeading = document.querySelector('.animated-heading');
+
+            // Анимация заголовка при загрузке
+            const headingWords = animatedHeading.querySelectorAll('span');
+            let delay = 0;
+            headingWords.forEach((word, index) => {
+                setTimeout(() => {
+                    word.style.opacity = '1';
+                    word.style.transform = 'translateY(0)';
+                }, delay);
+                delay += 100;
+            });
+
+            // Intersection Observer для анимации блоков при скролле
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.3
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>

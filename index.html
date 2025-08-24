@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaFoSiteSPro — Разработка и Дизайн Сайтов</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Профессиональное портфолио TaFo. Разработка сайтов премиум-класса, веб-дизайн и создание уникальных пользовательских интерфейсов.">
+    <meta name="keywords" content="TaFo, TaFoSiteSPro, веб-разработчик, фронтенд, портфолио, разработка сайтов, дизайн, UI/UX">
+    <meta name="author" content="TaFoSiteSPro">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>">
+
+    <!-- Swiper.js for Testimonials -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        /* ---------------------------------- */
+        /* 0. RESET & SETUP          */
+        /* ---------------------------------- */
+        :root {
+            /* Colors */
+            --color-background: #0A0A0A;
+            --color-text: #FFFFFF;
+            --color-primary: #6366F1;
+            --color-muted: #a0a0a0;
+            --color-surface: #111111;
+            --color-border: #27272a;
+
+            /* Typography */
+            --font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            
+            /* Spacing (8px Grid) */
+            --space-1: 8px;
+            --space-2: 16px;
+            --space-3: 24px;
+            --space-4: 32px;
+            --space-5: 40px;
+            --space-6: 48px;
+            --space-8: 64px;
+            --space-12: 96px;
+            --space-16: 128px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            height: auto;
+        }
+
+        html.lenis {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+
+        .lenis.lenis-stopped {
+            overflow: hidden !important;
+        }
+
+        body {
+            background-color: var(--color-background);
+            color: var(--color-text);
+            font-family: var(--font-family-sans);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img, video {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+
+        a:hover {
+            opacity: 0.8;
+        }
+        
+        h1, h2, h3 {
+            line-height: 1.2;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h1 { font-size: clamp(3rem, 8vw, 6rem); }
+        h2 { font-size: clamp(2.5rem, 6vw, 4rem); }
+        h3 { font-size: clamp(1.5rem, 4vw, 2rem); }
+
+        /* ---------------------------------- */
+        /* 1. UTILITY CLASSES          */
+        /* ---------------------------------- */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-3);
+        }
+
+        .section {
+            padding: var(--space-12) 0;
+        }
+        
+        .section--small-padding {
+            padding: var(--space-8) 0;
+        }
+
+        .section-title {
+            margin-bottom: var(--space-8);
+            text-align: center;
+        }
+        
+        .section-title span {
+            color: var(--color-primary);
+        }
+
+        .text-muted {
+            color: var(--color-muted);
+            font-size: 1rem;
+        }
+        
+        .button {
+            display: inline-block;
+            padding: var(--space-2) var(--space-4);
+            border-radius: 999px;
+            font-weight: 600;
+            text-align: center;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .button--primary {
+            background-color: var(--color-primary);
+            color: var(--color-text);
+        }
+
+        .button:hover {
+            transform: scale(1.05);
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+
+        /* ---------------------------------- */
+        /* 2. LOADING SCREEN          */
+        /* ---------------------------------- */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-background);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: var(--space-3);
+            transition: opacity 0.5s ease;
+        }
+
+        .loader__logo {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+        
+        .loader__logo span {
+            color: var(--color-primary);
+        }
+
+        .loader__progress-bar {
+            width: 200px;
+            height: 4px;
+            background-color: var(--color-surface);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .loader__progress {
+            width: 0;
+            height: 100%;
+            background-color: var(--color-primary);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+        
+        .loader--hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* ---------------------------------- */
+        /* 3. CURSOR TRAILER         */
+        /* ---------------------------------- */
+        .cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1100;
+            pointer-events: none;
+            border-radius: 50%;
+            transition: transform 0.2s ease-out, opacity 0.3s ease;
+        }
+
+        .cursor--dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--color-primary);
+        }
+
+        .cursor--circle {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--color-primary);
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+        }
+
+        .cursor--hover {
+            transform: scale(1.5);
+            opacity: 0.5;
+        }
+
+        @media (pointer: coarse) {
+            .cursor {
+                display: none;
+            }
+        }
+
+        /* ---------------------------------- */
+        /* 4. HEADER & NAV          */
+        /* ---------------------------------- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: var(--space-3) 0;
+            z-index: 100;
+            transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+        }
+        
+        .header--scrolled {
+            background-color: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(10px);
+        }
+
+        .header__container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header__logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--color-text);
+            text-decoration: none;
+        }
+        
+        .header__logo span {
+            color: var(--color-primary);
+        }
+
+        .header__nav-list {
+            display: flex;
+            gap: var(--space-4);
+            list-style: none;
+        }
+
+        .header__nav-link {
+            color: var(--color-text);
+            font-weight: 500;
+            position: relative;
+        }
+        
+        .header__nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--color-primary);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .header__nav-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        @media (max-width: 768px) {
+            .header__nav {
+                display: none; /* Simple hide for mobile, can be replaced with a burger menu */
+            }
+        }
+
+
+        /* ---------------------------------- */
+        /* 5. HERO                */
+        /* ---------------------------------- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero__gradient-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 10% 20%, hsla(239, 84%, 60%, 0.4), transparent 40%),
+                        radial-gradient(circle at 90% 80%, hsla(239, 84%, 60%, 0.3), transparent 50%);
+            animation: animate-gradient 20s ease infinite;
+        }
+
+        @keyframes animate-gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero__content {
+            width: 100%;
+        }
+
+        .hero__title {
+            margin-bottom: var(--space-3);
+        }
+        
+        .hero__title .typed-text {
+            color: var(--color-primary);
+        }
+
+        .hero__subtitle {
+            max-width: 700px;
+            margin: 0 auto var(--space-4);
+            font-size: 1.25rem;
+            color: var(--color-muted);
+        }
+
+        .hero__cta-group {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-2);
+        }
+
+
+        /* ---------------------------------- */
+        /* 6. ABOUT               */
+        /* ---------------------------------- */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-8);
+            align-items: center;
+        }
+
+        .about__image-wrapper {
+            border-radius: var(--space-2);
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .about__image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about__content h2 {
+            margin-bottom: var(--space-3);
+        }
+
+        .about__content p {
+            margin-bottom: var(--space-4);
+            max-width: 50ch;
+        }
+
+        @media (max-width: 768px) {
+            .about {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ---------------------------------- */
+        /* 7. STATS                 */
+        /* ---------------------------------- */
+        .stats {
+            background-color: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+        }
+        
+        .stats__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-6);
+            text-align: center;
+        }
+
+        .stats__item h3 {
+            font-size: 3rem;
+            color: var(--color-primary);
+        }
+
+        .stats__item p {
+            color: var(--color-muted);
+            font-weight: 500;
+        }
+
+        /* ---------------------------------- */
+        /* 8. PROCESS               */
+        /* ---------------------------------- */
+        .process__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-4);
+        }
+
+        .process__card {
+            background-color: var(--color-surface);
+            padding: var(--space-4);
+            border: 1px solid var(--color-border);
+            border-radius: var(--space-2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .process__card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.1), 0 4px 6px -2px rgba(99, 102, 241, 0.05);
+        }
+
+        .process__card-number {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--color-primary);
+            margin-bottom: var(--space-2);
+        }
+
+        .process__card h3 {
+            font-size: 1.25rem;
+            margin-bottom: var(--space-2);
+        }
+
+        /* ---------------------------------- */
+        /* 9. TECH STACK            */
+        /* ---------------------------------- */
+        .tech__grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: var(--space-4);
+        }
+
+        .tech__item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-3);
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--space-2);
+            width: 120px;
+            transition: transform 0.3s ease;
+        }
+        
+        .tech__item:hover {
+            transform: scale(1.1);
+        }
+
+        .tech__item svg {
+            width: 48px;
+            height: 48px;
+            transition: transform 0.3s ease;
+        }
+        
+        .tech__item:hover svg {
+            transform: rotate(10deg);
+        }
+
+        .tech__item p {
+            font-weight: 500;
+        }
+        
+        /* ---------------------------------- */
+        /* 10. TESTIMONIALS           */
+        /* ---------------------------------- */
+        .testimonials {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .swiper-slide {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--space-2);
+            padding: var(--space-6);
+            text-align: center;
+        }
+        
+        .testimonials__quote {
+            font-size: 1.25rem;
+            margin-bottom: var(--space-3);
+        }
+        
+        .testimonials__author {
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+        
+        .testimonials__author-title {
+            color: var(--color-muted);
+            font-size: 0.9rem;
+        }
+        
+        .swiper-pagination-bullet {
+            background-color: var(--color-muted);
+            opacity: 0.7;
+        }
+        
+        .swiper-pagination-bullet-active {
+            background-color: var(--color-primary);
+            opacity: 1;
+        }
+        
+        .swiper-button-next,
+        .swiper-button-prev {
+            color: var(--color-primary);
+        }
+
+        /* ---------------------------------- */
+        /* 11. CTA & FORM           */
+        /* ---------------------------------- */
+        .cta {
+            background-color: var(--color-primary);
+            border-radius: var(--space-3);
+            padding: var(--space-8);
+            text-align: center;
+        }
+        
+        .cta__content h2 {
+            color: var(--color-text);
+            margin-bottom: var(--space-2);
+        }
+        
+        .cta__content p {
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 60ch;
+            margin: 0 auto var(--space-6);
+        }
+        
+        .form {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .form__group {
+            margin-bottom: var(--space-3);
+        }
+
+        .form__label {
+            display: block;
+            margin-bottom: var(--space-1);
+            font-weight: 500;
+        }
+
+        .form__input {
+            width: 100%;
+            padding: var(--space-2);
+            background-color: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--space-1);
+            color: var(--color-text);
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .form__input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form__input:focus {
+            outline: none;
+            border-color: var(--color-text);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+        }
+        
+        .form__button {
+            width: 100%;
+            background-color: var(--color-text);
+            color: var(--color-background);
+            font-size: 1.1rem;
+        }
+        
+        /* ---------------------------------- */
+        /* 12. FINAL CTA (NO REG)     */
+        /* ---------------------------------- */
+        .final-cta {
+            background-color: var(--color-surface);
+            text-align: center;
+        }
+        
+        .final-cta__title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: var(--space-4);
+        }
+        
+        .final-cta__button {
+            font-size: 1.2rem;
+            padding: var(--space-3) var(--space-6);
+        }
+
+        /* ---------------------------------- */
+        /* 13. FOOTER               */
+        /* ---------------------------------- */
+        .footer {
+            padding: var(--space-6) 0;
+            text-align: center;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .footer__content {
+            color: var(--color-muted);
+        }
+        
+        .footer__content p {
+            margin-bottom: var(--space-1);
+        }
+        
+        .footer__content a {
+            color: var(--color-text);
+            font-weight: 500;
+        }
+        
+        .footer__brand {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--color-text);
+            margin-top: var(--space-3);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loader">
+        <div class="loader__logo">T<span>.</span></div>
+        <div class="loader__progress-bar">
+            <div class="loader__progress"></div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor cursor--dot"></div>
+    <div class="cursor cursor--circle"></div>
+
+    <!-- Main Content Wrapper -->
+    <div id="smooth-wrapper">
+        <div id="smooth-content">
+            
+            <!-- Header -->
+            <header class="header">
+                <div class="container header__container">
+                    <a href="index.html" class="header__logo" data-cursor-hover>TaFo<span>.</span></a>
+                    <nav class="header__nav">
+                        <ul class="header__nav-list">
+                            <li><a href="index.html#about" class="header__nav-link" data-cursor-hover>Обо мне</a></li>
+                            <li><a href="index.html#process" class="header__nav-link" data-cursor-hover>Процесс</a></li>
+                            <li><a href="index.html#tech" class="header__nav-link" data-cursor-hover>Технологии</a></li>
+                            <li><a href="index.html#contact" class="header__nav-link" data-cursor-hover>Контакт</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </header>
+
+            <main>
+                <!-- Hero Section -->
+                <section class="hero">
+                    <div class="hero__gradient-bg"></div>
+                    <div class="container hero__content">
+                        <h1 class="hero__title" data-anim="fade-up">Создаю <span class="typed-text"></span><br> для вашего бизнеса</h1>
+                        <p class="hero__subtitle" data-anim="fade-up" data-anim-delay="0.2">Превращаю идеи в современные, быстрые и интуитивно понятные веб-сайты, которые привлекают клиентов и решают задачи.</p>
+                        <div class="hero__cta-group" data-anim="fade-up" data-anim-delay="0.4">
+                            <a href="#contact" class="button button--primary" data-cursor-hover>Обсудить проект</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- About Section -->
+                <section id="about" class="section">
+                    <div class="container about">
+                        <div class="about__image-wrapper" data-anim="fade-in">
+                            <img src="Молодой человек на спортивном автомобиле.png" alt="Профессиональное фото TaFo" class="about__image">
+                        </div>
+                        <div class="about__content" data-anim="fade-up">
+                            <h2>Привет, я TaFo</h2>
+                            <p class="text-muted">Я — веб-разработчик и дизайнер, специализирующийся на создании высококачественных цифровых продуктов. Моя страсть — это чистый код, продуманный дизайн и внимание к деталям. Я верю, что хороший сайт — это не просто красивая картинка, а мощный инструмент для роста бизнеса.</p>
+                            <a href="#contact" class="button button--primary" data-cursor-hover>Связаться со мной</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Stats Section -->
+                <section class="section section--small-padding stats">
+                    <div class="container stats__grid">
+                        <div class="stats__item" data-anim="fade-up">
+                            <h3 class="stats__number" data-target="42">0</h3>
+                            <p>Завершенных проектов</p>
+                        </div>
+                        <div class="stats__item" data-anim="fade-up" data-anim-delay="0.1">
+                            <h3 class="stats__number" data-target="35">0</h3>
+                            <p>Довольных клиентов</p>
+                        </div>
+                        <div class="stats__item" data-anim="fade-up" data-anim-delay="0.2">
+                            <h3 class="stats__number" data-target="5">0</h3>
+                            <p>Лет опыта</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Process Section -->
+                <section id="process" class="section">
+                    <div class="container">
+                        <h2 class="section-title" data-anim="fade-up">Мой <span>процесс</span> работы</h2>
+                        <div class="process__grid">
+                            <div class="process__card" data-anim="fade-up">
+                                <div class="process__card-number">01</div>
+                                <h3>Анализ и стратегия</h3>
+                                <p class="text-muted">Глубоко погружаюсь в ваш бизнес, цели и аудиторию, чтобы разработать точную стратегию проекта.</p>
+                            </div>
+                            <div class="process__card" data-anim="fade-up" data-anim-delay="0.1">
+                                <div class="process__card-number">02</div>
+                                <h3>Дизайн и UX/UI</h3>
+                                <p class="text-muted">Создаю интуитивно понятные и эстетически привлекательные интерфейсы, которые полюбят ваши пользователи.</p>
+                            </div>
+                            <div class="process__card" data-anim="fade-up" data-anim-delay="0.2">
+                                <div class="process__card-number">03</div>
+                                <h3>Разработка и код</h3>
+                                <p class="text-muted">Пишу чистый, оптимизированный и масштабируемый код, используя современные технологии и лучшие практики.</p>
+                            </div>
+                            <div class="process__card" data-anim="fade-up" data-anim-delay="0.3">
+                                <div class="process__card-number">04</div>
+                                <h3>Запуск и поддержка</h3>
+                                <p class="text-muted">Обеспечиваю плавный запуск проекта и предлагаю дальнейшую поддержку для его стабильной работы и развития.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Tech Stack Section -->
+                <section id="tech" class="section">
+                    <div class="container">
+                        <h2 class="section-title" data-anim="fade-up"><span>Технологии</span>, которые я использую</h2>
+                        <div class="tech__grid">
+                            <!-- Icons are inline SVG for performance and customization -->
+                            <div class="tech__item" data-anim="zoom-in" data-cursor-hover><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3.333 2L2 4.153V19.847L3.333 22H20.667L22 19.847V4.153L20.667 2H3.333ZM9.101 17.234L5.435 12.01L6.565 11.19L9.043 14.776L17.435 6.766L18.565 7.585L9.101 17.234Z"/></svg><p>HTML5</p></div>
+                            <div class="tech__item" data-anim="zoom-in" data-anim-delay="0.05" data-cursor-hover><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3.333 2L2 4.153V19.847L3.333 22H20.667L22 19.847V4.153L20.667 2H3.333ZM12 17.178C9.66 17.178 8.22 15.85 8.22 13.689H10.33C10.33 14.783 11.01 15.347 12 15.347C12.93 15.347 13.67 14.783 13.67 14.018C13.67 13.253 13.22 12.809 12.47 12.479L11.57 12.149C10.37 11.705 9.83 10.94 9.83 9.947C9.83 8.783 10.79 7.82 12.02 7.82C13.25 7.82 14.12 8.678 14.18 9.947H12.08C12.08 9.383 11.69 8.939 11.21 8.939C10.79 8.939 10.49 9.239 10.49 9.599C10.49 10.043 10.79 10.283 11.27 10.463L12.32 10.853C13.64 11.357 14.24 12.149 14.24 13.313C14.24 14.93 13.13 15.989 11.21 15.989L12 17.178Z"/></svg><p>CSS3</p></div>
+                            <div class="tech__item" data-anim="zoom-in" data-anim-delay="0.1" data-cursor-hover><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20ZM11 10H13V16H11V10ZM11 6H13V8H11V6Z"/></svg><p>JavaScript</p></div>
+                            <div class="tech__item" data-anim="zoom-in" data-anim-delay="0.15" data-cursor-hover><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20ZM12 11.41L15.29 14.71L16.71 13.29L13.41 10L16.71 6.71L15.29 5.29L12 8.59L8.71 5.29L7.29 6.71L10.59 10L7.29 13.29L8.71 14.71L12 11.41Z"/></svg><p>React</p></div>
+                            <div class="tech__item" data-anim="zoom-in" data-anim-delay="0.2" data-cursor-hover><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM10 16.5V7.5L16 12L10 16.5Z"/></svg><p>GSAP</p></div>
+                            <div class="tech__item" data-anim="zoom-in" data-anim-delay="0.25" data-cursor-hover><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M21.99 4C21.99 2.9 21.1 2 20 2H4C2.9 2 2 2.9 2 4V16C2 17.1 2.9 18 4 18H18L22 22L21.99 4ZM18 14H6V12H18V14ZM18 11H6V9H18V11ZM18 8H6V6H18V8Z"/></svg><p>Figma</p></div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Testimonials Section -->
+                <section id="testimonials" class="section testimonials">
+                    <div class="container">
+                        <h2 class="section-title" data-anim="fade-up">Что говорят <span>клиенты</span></h2>
+                        <div class="swiper" data-anim="fade-up" data-anim-delay="0.2">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <p class="testimonials__quote">"Работать с TaFo было одно удовольствие. Профессионализм, внимание к деталям и потрясающий конечный результат. Наш новый сайт превзошел все ожидания!"</p>
+                                    <p class="testimonials__author">Александр Петров</p>
+                                    <p class="testimonials__author-title">CEO, Tech Innovations</p>
+                                </div>
+                                <div class="swiper-slide">
+                                    <p class="testimonials__quote">"Невероятная скорость и качество. TaFo не просто выполнил ТЗ, а предложил улучшения, которые значительно повысили конверсию. Настоятельно рекомендую!"</p>
+                                    <p class="testimonials__author">Мария Иванова</p>
+                                    <p class="testimonials__author-title">Маркетинг-директор, Creative Solutions</p>
+                                </div>
+                                <div class="swiper-slide">
+                                    <p class="testimonials__quote">"Лучший разработчик, с которым мне доводилось работать. Глубокое понимание как технических, так и бизнес-аспектов проекта. 10/10."</p>
+                                    <p class="testimonials__author">Дмитрий Сидоров</p>
+                                    <p class="testimonials__author-title">Основатель, Startup Hub</p>
+                                </div>
+                            </div>
+                            <div class="swiper-pagination"></div>
+                            <div class="swiper-button-prev" data-cursor-hover></div>
+                            <div class="swiper-button-next" data-cursor-hover></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CTA Section -->
+                <section id="contact" class="section section--small-padding">
+                    <div class="container">
+                        <div class="cta" data-anim="zoom-in">
+                            <div class="cta__content">
+                                <h2>Готовы начать проект?</h2>
+                                <p>Давайте создадим что-то выдающееся вместе. Расскажите мне о своей идее, и я помогу воплотить ее в жизнь.</p>
+                                <form action="#" class="form" onsubmit="event.preventDefault(); alert('Спасибо за ваше сообщение!');">
+                                    <div class="form__group">
+                                        <label for="name" class="visually-hidden">Ваше имя</label>
+                                        <input type="text" id="name" name="name" class="form__input" placeholder="Ваше имя" required data-cursor-hover>
+                                    </div>
+                                    <div class="form__group">
+                                        <label for="email" class="visually-hidden">Ваш Email</label>
+                                        <input type="email" id="email" name="email" class="form__input" placeholder="Ваш Email" required data-cursor-hover>
+                                    </div>
+                                    <div class="form__group">
+                                        <label for="message" class="visually-hidden">Сообщение</label>
+                                        <textarea id="message" name="message" rows="4" class="form__input" placeholder="Расскажите о вашем проекте..." required data-cursor-hover></textarea>
+                                    </div>
+                                    <button type="submit" class="button form__button" data-cursor-hover>Отправить заявку</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Final CTA Section -->
+                <section id="projects" class="section final-cta">
+                    <div class="container">
+                        <h2 class="final-cta__title" data-anim="fade-up">Заберите Проект Без Регистрации!</h2>
+                        <a href="Coder.html" class="button button--primary final-cta__button" data-cursor-hover data-anim="fade-up" data-anim-delay="0.2">Увидеть Проекты</a>
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="container footer__content">
+                    <p>&copy; <span id="current-year"></span> TaFoSiteSPro. Все права защищены.</p>
+                    <p>Сделано с ❤️ и кодом <a href="#" data-cursor-hover>TaFo</a>.</p>
+                    <p class="footer__brand">TaFoSitesPro</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.0.45/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script type="module">
+        // --- 0. HELPERS ---
+        const select = (e) => document.querySelector(e);
+        const selectAll = (e) => document.querySelectorAll(e);
+
+        // --- 1. LOADER ---
+        function initLoader() {
+            const loader = select('.loader');
+            const progress = select('.loader__progress');
+            if (!loader || !progress) return;
+
+            let progressValue = 0;
+            const interval = setInterval(() => {
+                progressValue += Math.random() * 20;
+                if (progressValue > 100) progressValue = 100;
+                progress.style.width = progressValue + '%';
+                if (progressValue === 100) {
+                    clearInterval(interval);
+                    gsap.to(loader, {
+                        opacity: 0,
+                        duration: 0.5,
+                        delay: 0.5,
+                        onComplete: () => loader.classList.add('loader--hidden')
+                    });
+                }
+            }, 200);
+        }
+
+        // --- 2. CUSTOM CURSOR ---
+        function initCursor() {
+            const cursorDot = select('.cursor--dot');
+            const cursorCircle = select('.cursor--circle');
+            const hoverElements = selectAll('[data-cursor-hover]');
+
+            if (!cursorDot || !cursorCircle) return;
+            
+            gsap.set(cursorDot, { xPercent: -50, yPercent: -50 });
+            gsap.set(cursorCircle, { xPercent: -50, yPercent: -50 });
+
+            window.addEventListener('mousemove', e => {
+                gsap.to(cursorDot, 0.2, { x: e.clientX, y: e.clientY });
+                gsap.to(cursorCircle, 0.4, { x: e.clientX, y: e.clientY });
+            });
+
+            hoverElements.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    gsap.to(cursorCircle, { scale: 1.5, opacity: 0.5, duration: 0.3 });
+                });
+                el.addEventListener('mouseleave', () => {
+                    gsap.to(cursorCircle, { scale: 1, opacity: 1, duration: 0.3 });
+                });
+            });
+        }
+
+        // --- 3. SMOOTH SCROLL (LENIS) ---
+        function initSmoothScroll() {
+            const lenis = new Lenis();
+            
+            lenis.on('scroll', ScrollTrigger.update);
+
+            gsap.ticker.add((time) => {
+                lenis.raf(time * 1000);
+            });
+
+            gsap.ticker.lagSmoothing(0);
+            
+            // Anchor links for smooth scroll
+            selectAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    lenis.scrollTo(this.getAttribute('href'));
+                });
+            });
+        }
+
+        // --- 4. HEADER SCROLL EFFECT ---
+        function initHeaderScroll() {
+            const header = select('.header');
+            if (!header) return;
+            
+            ScrollTrigger.create({
+                start: 'top -80px',
+                end: 99999,
+                toggleClass: { className: 'header--scrolled', target: header }
+            });
+        }
+        
+        // --- 5. TYPED.JS FOR HERO ---
+        function initTyped() {
+            if (typeof Typed !== 'undefined' && select('.typed-text')) {
+                new Typed('.typed-text', {
+                    strings: ["веб-сайты", "интерфейсы", "решения"],
+                    typeSpeed: 80,
+                    backSpeed: 50,
+                    backDelay: 2000,
+                    loop: true,
+                    smartBackspace: true
+                });
+            }
+        }
+
+        // --- 6. GSAP SCROLL ANIMATIONS ---
+        function initScrollAnimations() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            const animatedElements = selectAll('[data-anim]');
+
+            animatedElements.forEach(el => {
+                const animationType = el.dataset.anim;
+                const delay = el.dataset.animDelay || 0;
+
+                let animationProps = {};
+
+                switch (animationType) {
+                    case 'fade-up':
+                        animationProps = { y: 50, opacity: 0 };
+                        break;
+                    case 'fade-in':
+                        animationProps = { opacity: 0 };
+                        break;
+                    case 'zoom-in':
+                        animationProps = { scale: 0.8, opacity: 0 };
+                        break;
+                    default:
+                        animationProps = { opacity: 0 };
+                }
+
+                gsap.from(el, {
+                    ...animationProps,
+                    duration: 1,
+                    delay: delay,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: el,
+                        start: 'top 85%',
+                        toggleActions: 'play none none none'
+                    }
+                });
+            });
+        }
+        
+        // --- 7. STATS COUNTER ANIMATION ---
+        function initStatsCounter() {
+            const counters = selectAll('.stats__number');
+            if(counters.length === 0) return;
+
+            counters.forEach(counter => {
+                const target = +counter.dataset.target;
+                gsap.to(counter, {
+                    textContent: target,
+                    duration: 2.5,
+                    ease: "power2.out",
+                    snap: { textContent: 1 },
+                    scrollTrigger: {
+                        trigger: counter,
+                        start: "top 90%",
+                        toggleActions: "play none none none",
+                    },
+                    onUpdate: function() {
+                        counter.innerHTML = Math.ceil(this.targets()[0].textContent);
+                    }
+                });
+            });
+        }
+
+        // --- 8. SWIPER FOR TESTIMONIALS ---
+        function initSwiper() {
+            if (typeof Swiper !== 'undefined' && select('.swiper')) {
+                new Swiper('.swiper', {
+                    loop: true,
+                    slidesPerView: 1,
+                    spaceBetween: 30,
+                    autoplay: {
+                        delay: 5000,
+                        disableOnInteraction: false,
+                    },
+                    pagination: {
+                        el: '.swiper-pagination',
+                        clickable: true,
+                    },
+                    navigation: {
+                        nextEl: '.swiper-button-next',
+                        prevEl: '.swiper-button-prev',
+                    },
+                });
+            }
+        }
+        
+        // --- 9. FOOTER CURRENT YEAR ---
+        function initFooterYear() {
+            const yearEl = select('#current-year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+        }
+
+        // --- INITIALIZE ALL SCRIPTS ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initLoader();
+            initCursor();
+            initSmoothScroll();
+            initHeaderScroll();
+            initTyped();
+            initScrollAnimations();
+            initStatsCounter();
+            initSwiper();
+            initFooterYear();
+        });
+
+    </script>
+</body>
+</html>
